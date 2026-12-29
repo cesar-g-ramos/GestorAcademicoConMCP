@@ -1,0 +1,8 @@
+# Runtime dependencies for the academic manager MCP server and REST API.
+# mcp must stay on 2.x: mcp_server.py targets the 2.x API (MCPServer),
+# where FastMCP was renamed to MCPServer. Pinning below 3 prevents a
+# future major release from silently breaking the server at startup.
+mcp>=2.3.0,<3
+Flask>=3.1.0,<4
+flask-cors>=6.0.0,<7
+matplotlib>=3.8,<4
