@@ -38,13 +38,8 @@ nohup.out
 *.tmp
 ~$*
 
-# Documentación: publicar solo el informe final y una captura.
-# El resto (logs, evidencias, scripts del informe) contiene rutas locales y el PIN del depurador.
-documentacion/*
-!documentacion/Informe_Gestor_Academico_MCP_25paginas.pdf
-!documentacion/assets/
-documentacion/assets/*
-!documentacion/assets/dashboard_full.png
+# Documentación:
+documentacion/
 
 # Bases de datos locales
 *.sqlite
