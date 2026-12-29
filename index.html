@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Académico</title>
+    <!-- Importamos Chart.js para las visualizaciones -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG" crossorigin="anonymous"></script>
+    <style>
+        /* Paleta de colores moderna y profesional */
+        :root {
+            --primary: #1e293b;     /* Slate 800 */
+            --secondary: #475569;   /* Slate 600 */
+            --background: #f1f5f9;  /* Slate 100 */
+            --surface: #ffffff;
+            --text-main: #0f172a;   /* Slate 900 */
+            --text-muted: #64748b;  /* Slate 500 */
+            --border: #e2e8f0;      /* Slate 200 */
+            
+            --success: #10b981;     /* Emerald 500 */
+            --success-bg: #d1fae5;  
+            --danger: #ef4444;      /* Red 500 */
+            --danger-bg: #fee2e2;
+            --info: #3b82f6;        /* Blue 500 */
+            --info-bg: #dbeafe;
+        }
+
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--background); 
+            color: var(--text-main);
+        }
+
+        /* Barra de navegación superior */
+        header { 
+            background-color: var(--primary); 
+            color: white; 
+            padding: 1rem 2rem; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header h1 { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.5px;}
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Sección de Métricas KPI */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .kpi-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        .kpi-card .kpi-title {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        .kpi-card .kpi-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Tarjeta general (para el gráfico grupal) */
+        .panel-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            margin-bottom: 3rem;
+        }
+        .chart-container-large {
+            position: relative; 
+            height: 350px; 
+            width: 100%; 
+            margin-top: 1rem;
+        }
+
+        /* Cuadrícula de Estudiantes */
+        .students-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr)); 
+            gap: 1.5rem; 
+        }
+
+        /* Tarjeta individual de Estudiante */
+        .student-card { 
+            background: var(--surface); 
+            border-radius: 12px; 
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); 
+            border: 1px solid var(--border);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .student-header {
+            background-color: #f8fafc;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .student-header h3 { margin: 0; font-size: 1.15rem; color: var(--text-main); }
+        .student-header .code { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; background: var(--border); padding: 4px 8px; border-radius: 6px;}
+
+        .student-body {
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr; /* Dos columnas: Gráfico/Stats y Materias */
+            gap: 1.5rem;
+        }
+
+        /* Columna Izquierda del Estudiante */
+        .student-left {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border);
+            padding-right: 1.5rem;
+        }
+        .chart-container-small {
+            position: relative; 
+            height: 180px; 
+            width: 100%; 
+            margin-bottom: 1rem;
+        }
+        .mini-stats {
+            margin-top: auto;
+            background: var(--background);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+        .mini-stats p { margin: 0 0 0.5rem 0; display: flex; justify-content: space-between;}
+        .mini-stats p:last-child { margin: 0; }
+        .mini-stats strong { color: var(--secondary); }
+        .promedio-destacado { font-size: 1.1rem; font-weight: bold; color: var(--primary); }
+
+        /* Columna Derecha del Estudiante (Materias) */
+        .student-right {
+            display: flex;
+            flex-direction: column;
+        }
+        .subject-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .subject-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .subject-item:last-child { border-bottom: none; padding-bottom: 0; }
+        
+        .subject-info h4 { margin: 0 0 0.25rem 0; font-size: 0.9rem; color: var(--text-main); }
+        .subject-info .grades-text { font-size: 0.75rem; color: var(--text-muted); }
+        
+        .subject-score { display: flex; align-items: center; gap: 0.5rem; }
+        .score-number { font-weight: 600; font-size: 0.95rem; }
+
+        /* Badges de estado */
+        .badge { 
+            padding: 4px 8px; 
+            border-radius: 12px; 
+            font-size: 0.7rem; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+        }
+        .badge-perdió { background-color: var(--danger-bg); color: var(--danger); }
+        .badge-ganó { background-color: var(--success-bg); color: var(--success); }
+        .badge-sobresaliente { background-color: var(--info-bg); color: var(--info); }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .student-body { grid-template-columns: 1fr; }
+            .student-left { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 1.5rem; }
+            .students-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Dashboard Académico</h1>
+    </header>
+
+    <div class="container">
+        
+        <!-- SECCIÓN 1: PANEL DE RESUMEN (OVERVIEW) -->
+        <h2 class="section-title">Resumen General</h2>
+        
+        <div class="kpi-grid" id="kpiContainer">
+            <!-- Los KPIs se inyectan vía JS -->
+            <div class="kpi-card"><div class="kpi-title">Cargando...</div></div>
+        </div>
+
+        <div class="panel-card">
+            <h3 style="margin-top:0; color: var(--primary);">Comparativa de Promedios por Estudiante</h3>
+            <div class="chart-container-large">
+                <canvas id="groupChart"></canvas>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: DIRECTORIO DE ESTUDIANTES -->
+        <h2 class="section-title">Directorio de Estudiantes</h2>
+        
+        <div class="students-grid" id="studentsContainer">
+            <!-- Las tarjetas de estudiantes se cargan aquí -->
+        </div>
+
+    </div>
+
+    <script>
+        const API_URL = '/api/estudiantes';
+
+        async function cargarDatos() {
+            try {
+                const response = await fetch(API_URL);
+                const data = await response.json();
+                
+                renderKPIs(data);
+                renderGroupChart(data.estudiantes);
+                renderStudents(data.estudiantes);
+            } catch (error) {
+                document.getElementById('kpiContainer').innerHTML = 
+                    `<p style="color: var(--danger); grid-column: 1/-1;">Error conectando a la API. Asegúrate de que Flask esté en ejecución en el puerto 5000.</p>`;
+                console.error(error);
+            }
+        }
+
+        // Renderiza las tarjetas métricas superiores
+        function renderKPIs(data) {
+            const estudiantes = data.estudiantes;
+            const totalEstudiantes = estudiantes.length;
+            
+            // Encontrar el mejor promedio
+            let mejorPromedio = 0;
+            estudiantes.forEach(e => {
+                if(e.promedio_general > mejorPromedio) mejorPromedio = e.promedio_general;
+            });
+
+            document.getElementById('kpiContainer').innerHTML = `
+                <div class="kpi-card">
+                    <div class="kpi-title">Promedio del Grupo</div>
+                    <div class="kpi-value">${data.promedio_grupo}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Total Estudiantes</div>
+                    <div class="kpi-value">${totalEstudiantes}</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Promedio Más Alto</div>
+                    <div class="kpi-value" style="color: var(--success);">${mejorPromedio}</div>
+                </div>
+            `;
+        }
+
+        // Renderiza el gráfico de barras general
+        function renderGroupChart(estudiantes) {
+            const labels = estudiantes.map(e => e.nombre);
+            const datos = estudiantes.map(e => e.promedio_general);
+            
+            const colores = datos.map(nota => {
+                if (nota < 3.0) return 'rgba(239, 68, 68, 0.8)'; // Red 500
+                if (nota < 4.0) return 'rgba(16, 185, 129, 0.8)'; // Emerald 500
+                return 'rgba(59, 130, 246, 0.8)'; // Blue 500
+            });
+
+            const ctx = document.getElementById('groupChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Promedio General',
+                        data: datos,
+                        backgroundColor: colores,
+                        borderRadius: 6,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 5.0,
+                            grid: { color: '#e2e8f0' },
+                            border: { dash: [4, 4] }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { maxRotation: 45, minRotation: 45 }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            padding: 12,
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 13 }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Renderiza las tarjetas divididas de cada estudiante
+        function renderStudents(estudiantes) {
+            const container = document.getElementById('studentsContainer');
+            container.innerHTML = '';
+
+            estudiantes.forEach(est => {
+                const card = document.createElement('div');
+                card.className = 'student-card';
+                
+                // --- Preparar lista de asignaturas (Columna Derecha) ---
+                let asignaturasHTML = '<ul class="subject-list">';
+                let labelsGrafico = [];
+                let datosGrafico = [];
+                let coloresGrafico = [];
+
+                est.asignaturas.forEach(asig => {
+                    const statusClass = asig.clasificacion.toLowerCase();
+                    
+                    labelsGrafico.push(asig.nombre.substring(0, 10) + '...'); // Nombre corto para gráfica
+                    datosGrafico.push(asig.definitiva);
+                    
+                    if(asig.clasificacion === 'Perdió') coloresGrafico.push('rgba(239, 68, 68, 0.8)');
+                    else if(asig.clasificacion === 'Ganó') coloresGrafico.push('rgba(16, 185, 129, 0.8)');
+                    else coloresGrafico.push('rgba(59, 130, 246, 0.8)');
+
+                    asignaturasHTML += `
+                        <li class="subject-item">
+                            <div class="subject-info">
+                                <h4>${asig.nombre}</h4>
+                                <div class="grades-text">C1: ${asig.cortes[0]} | C2: ${asig.cortes[1]} | C3: ${asig.cortes[2]}</div>
+                            </div>
+                            <div class="subject-score">
+                                <span class="score-number">${asig.definitiva}</span>
+                                <span class="badge badge-${statusClass}">${asig.clasificacion}</span>
+                            </div>
+                        </li>
+                    `;
+                });
+                asignaturasHTML += '</ul>';
+
+                // --- Ensamblar Tarjeta Completa ---
+                card.innerHTML = `
+                    <div class="student-header">
+                        <h3>${est.nombre}</h3>
+                        <span class="code">${est.codigo}</span>
+                    </div>
+                    <div class="student-body">
+                        <!-- Columna Izquierda: Gráfica y Resumen -->
+                        <div class="student-left">
+                            <div class="chart-container-small">
+                                <canvas id="chart-${est.codigo}"></canvas>
+                            </div>
+                            <div class="mini-stats">
+                                <p><strong>Promedio:</strong> <span class="promedio-destacado">${est.promedio_general}</span></p>
+                                <p><strong>Aprobadas:</strong> <span>${est.estadisticas.aprobadas}</span></p>
+                                <p><strong>Reprobadas:</strong> <span>${est.estadisticas.reprobadas}</span></p>
+                                <p><strong>Sobresalientes:</strong> <span>${est.estadisticas.sobresalientes}</span></p>
+                            </div>
+                        </div>
+                        
+                        <!-- Columna Derecha: Detalle Materias -->
+                        <div class="student-right">
+                            ${asignaturasHTML}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+
+                // Instanciar Chart.js para el estudiante individual
+                const ctx = document.getElementById(`chart-${est.codigo}`).getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labelsGrafico,
+                        datasets: [{
+                            data: datosGrafico,
+                            backgroundColor: coloresGrafico,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, max: 5.0, display: false }, // Ocultamos el eje Y para que sea más limpio
+                            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { callbacks: { label: (context) => `Definitiva: ${context.raw}` } }
+                        }
+                    }
+                });
+            });
+        }
+
+        cargarDatos();
+    </script>
+</body>
+</html>
