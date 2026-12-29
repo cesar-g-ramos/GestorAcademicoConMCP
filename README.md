@@ -2,8 +2,6 @@
 
 Aplicación académica en Python que calcula y visualiza las calificaciones de 10 estudiantes ficticios en 5 asignaturas, mediante una API REST, un tablero web y un servidor MCP para agentes de IA.
 
-![Tablero web](documentacion/assets/dashboard_full.png)
-
 ## Características
 
 - Nota definitiva por asignatura (promedio de 3 cortes), promedio por estudiante y del grupo.
