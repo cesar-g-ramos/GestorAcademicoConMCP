@@ -1,0 +1,59 @@
+# Entornos virtuales (contienen rutas locales y ~200 MB de librerías)
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.env
+!.env.example
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+secrets.*
+credentials*.json
+token.txt
+token.json
+*.token
+opencode.json
+opencode.jsonc
+.opencode/
+.claude/
+
+# Logs y temporales
+*.log
+nohup.out
+*.bak
+*.swp
+*.tmp
+~$*
+
+# Documentación: publicar solo el informe final y una captura.
+# El resto (logs, evidencias, scripts del informe) contiene rutas locales y el PIN del depurador.
+documentacion/*
+!documentacion/Informe_Gestor_Academico_MCP_25paginas.pdf
+!documentacion/assets/
+documentacion/assets/*
+!documentacion/assets/dashboard_full.png
+
+# Bases de datos locales
+*.sqlite
+*.sqlite3
+*.db
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
