@@ -1,0 +1,112 @@
+[
+{
+"codigo": "EST001",
+"nombre": "Ana García",
+"asignaturas": [
+{"nombre": "Programación II", "cortes": [4.5, 4.0, 4.2]},
+{"nombre": "Matemáticas Discretas", "cortes": [3.0, 3.5, 3.2]},
+{"nombre": "Bases de Datos", "cortes": [4.8, 5.0, 4.9]},
+{"nombre": "Arquitectura de Computadores", "cortes": [2.5, 3.0, 2.8]},
+{"nombre": "Estadística", "cortes": [3.8, 4.0, 4.1]}
+]
+},
+{
+"codigo": "EST002",
+"nombre": "Carlos López",
+"asignaturas": [
+{"nombre": "Programación II", "cortes": [2.0, 2.5, 3.0]},
+{"nombre": "Matemáticas Discretas", "cortes": [4.0, 4.2, 4.5]},
+{"nombre": "Bases de Datos", "cortes": [3.5, 3.8, 3.6]},
+{"nombre": "Arquitectura de Computadores", "cortes": [3.0, 3.0, 3.2]},
+{"nombre": "Estadística", "cortes": [2.8, 2.5, 3.1]}
+]
+},
+{
+"codigo": "EST003",
+"nombre": "Diana Martínez",
+"asignaturas": [
+{"nombre": "Programación II", "cortes": [5.0, 4.8, 5.0]},
+{"nombre": "Matemáticas Discretas", "cortes": [4.5, 4.6, 4.7]},
+{"nombre": "Bases de Datos", "cortes": [4.9, 4.8, 5.0]},
+{"nombre": "Arquitectura de Computadores", "cortes": [4.2, 4.0, 4.5]},
+{"nombre": "Estadística", "cortes": [4.7, 4.9, 4.8]}
+]
+},
+{
+"codigo": "EST004",
+"nombre": "Jorge Rodríguez",
+"asignaturas": [
+{"nombre": "Programación II", "cortes": [3.0, 3.2, 3.1]},
+{"nombre": "Matemáticas Discretas", "cortes": [2.5, 2.8, 2.9]},
+{"nombre": "Bases de Datos", "cortes": [3.5, 3.5, 3.5]},
+{"nombre": "Arquitectura de Computadores", "cortes": [4.0, 3.9, 4.1]},
+{"nombre": "Estadística", "cortes": [3.2, 3.0, 3.4]}
+]
+},
+{
+"codigo": "EST005",
+"nombre": "Luisa Fernández",
+"asignaturas": [
+{"nombre": "Programación II", "cortes": [1.5, 2.0, 2.5]},
+{"nombre": "Matemáticas Discretas", "cortes": [2.0, 2.5, 3.0]},
+{"nombre": "Bases de Datos", "cortes": [3.0, 3.2, 3.5]},
+{"nombre": "Arquitectura de Computadores", "cortes": [2.8, 3.0, 3.1]},
+{"nombre": "Estadística", "cortes": [3.5, 3.8, 4.0]}
+]
+},
+{
+"codigo": "EST006",
+"nombre": "Mario Gómez",
+"asignaturas": [
+{"nombre": "Programación II", "cortes": [4.0, 4.2, 4.1]},
+{"nombre": "Matemáticas Discretas", "cortes": [3.5, 3.8, 3.6]},
+{"nombre": "Bases de Datos", "cortes": [4.5, 4.4, 4.6]},
+{"nombre": "Arquitectura de Computadores", "cortes": [3.2, 3.5, 3.4]},
+{"nombre": "Estadística", "cortes": [4.0, 4.1, 3.9]}
+]
+},
+{
+"codigo": "EST007",
+"nombre": "Natalia Silva",
+"asignaturas": [
+{"nombre": "Programación II", "cortes": [3.8, 3.9, 4.0]},
+{"nombre": "Matemáticas Discretas", "cortes": [4.2, 4.5, 4.3]},
+{"nombre": "Bases de Datos", "cortes": [3.0, 2.5, 3.2]},
+{"nombre": "Arquitectura de Computadores", "cortes": [3.6, 3.8, 3.7]},
+{"nombre": "Estadística", "cortes": [4.5, 4.6, 4.4]}
+]
+},
+{
+"codigo": "EST008",
+"nombre": "Oscar Ramírez",
+"asignaturas": [
+{"nombre": "Programación II", "cortes": [2.5, 2.8, 3.0]},
+{"nombre": "Matemáticas Discretas", "cortes": [3.0, 3.1, 2.9]},
+{"nombre": "Bases de Datos", "cortes": [3.5, 3.6, 3.4]},
+{"nombre": "Arquitectura de Computadores", "cortes": [2.0, 2.5, 2.2]},
+{"nombre": "Estadística", "cortes": [3.1, 3.3, 3.2]}
+]
+},
+{
+"codigo": "EST009",
+"nombre": "Paula Castro",
+"asignaturas": [
+{"nombre": "Programación II", "cortes": [4.8, 4.7, 4.9]},
+{"nombre": "Matemáticas Discretas", "cortes": [4.5, 4.5, 4.6]},
+{"nombre": "Bases de Datos", "cortes": [4.0, 4.2, 4.1]},
+{"nombre": "Arquitectura de Computadores", "cortes": [4.6, 4.8, 4.7]},
+{"nombre": "Estadística", "cortes": [4.9, 5.0, 4.8]}
+]
+},
+{
+"codigo": "EST010",
+"nombre": "Roberto Ruiz",
+"asignaturas": [
+{"nombre": "Programación II", "cortes": [3.2, 3.0, 3.1]},
+{"nombre": "Matemáticas Discretas", "cortes": [3.5, 3.4, 3.6]},
+{"nombre": "Bases de Datos", "cortes": [3.8, 3.9, 3.7]},
+{"nombre": "Arquitectura de Computadores", "cortes": [3.1, 3.2, 3.0]},
+{"nombre": "Estadística", "cortes": [3.4, 3.5, 3.3]}
+]
+}
+]
